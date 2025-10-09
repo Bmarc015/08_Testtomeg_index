@@ -1,13 +1,11 @@
 <?php
 $testsuly = $_GET['testsuly'] ?? '';
 $magassag = $_GET['magassag'] ?? '';
-
 $bmi = null;
 $kategoria = '';
-
 if ($testsuly !== '' && $magassag !== '') {
-    $magassagMeterben = $magassag / 100;
-    $bmi = round($testsuly / ($magassagMeterben * $magassagMeterben), 1);
+    $magassagM = $magassag / 100;
+    $bmi = round($testsuly / ($magassagM * $magassagM), 1);
 
     if ($bmi < 18.5) {
         $kategoria = 'Alultápláltság (soványság)';
@@ -40,16 +38,15 @@ if ($testsuly !== '' && $magassag !== '') {
 
       <div class="card shadow-sm">
         <div class="card-body">
-          <h3 class="card-title mb-3 text-center">Testtömeg-index (BMI) számoló</h3>
+          <h3 class="card-title mb-3 text-center">Testtömeg-index számoló</h3>
 
-          <form method="get">
+          <form action="">
             <div class="mb-3 text-center">
-              <label for="testsuly" class="form-label">Testsúly (kg)</label>
+              <label for="testsuly" class="form-label">Testsúly </label>
               <input type="number" class="form-control" id="testsuly" name="testsuly" value="<?php echo $testsuly; ?>" style="text-align: center;">
             </div>
-
             <div class="mb-3 text-center">
-              <label for="magassag" class="form-label">Magasság (cm)</label>
+              <label for="magassag" class="form-label">Magasság </label>
               <input type="number" class="form-control" id="magassag" name="magassag" value="<?php echo $magassag; ?>" style="text-align: center;">
             </div>
 
@@ -57,7 +54,6 @@ if ($testsuly !== '' && $magassag !== '') {
               <button type="submit" class="btn btn-danger">Számol</button>
             </div>
           </form>
-
           <?php  ?>
           <div class="text-center">
               <p class="mb-0"><strong>BMI:</strong> <?php echo $bmi; ?></p>
@@ -69,7 +65,6 @@ if ($testsuly !== '' && $magassag !== '') {
     </div>
   </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
